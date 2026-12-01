@@ -83,14 +83,15 @@ against the built artifact) → Lighthouse CI.
 | [`src/`](./src) | App Router pages, components, hooks, lib, styles |
 | [`content/`](./content) | `projects.json`, case studies (MDX), blog, résumé sources, lab ideas |
 | [`public/`](./public) | Static assets, fonts, project imagery, generated résumé PDF |
-| [`scripts/`](./scripts) | Utilities — currently the résumé PDF generator |
+| [`scripts/`](./scripts) | Build and QA utilities: image optimisation, link and contrast checks, route manifest, case-study allowlist, résumé PDF, Blender plate renders |
 | [`tests/`](./tests) | `unit/` (Vitest), `e2e/` and `accessibility/` (Playwright) |
-| [`docs/`](./docs) | Design notes and the README imagery |
+| [`docs/`](./docs) | Design notes, deployment notes, plans, research, and the README imagery (index in [`docs/README.md`](./docs/README.md)) |
+| [`vendor/`](./vendor) | Local tarball of the experiment-hub SDK, installed from `package.json` |
 
 ## Working on this repo
 
-- [`DEPLOYMENT.md`](./DEPLOYMENT.md) — Vercel setup and deploy details.
-- [`DISABLED-INTERACTIVES.md`](./DISABLED-INTERACTIVES.md) — four interactive
+- [`docs/deployment.md`](./docs/deployment.md) — Vercel setup and deploy details.
+- [`docs/disabled-interactives.md`](./docs/disabled-interactives.md) — four interactive
   extras that remain in the tree but are deliberately not mounted, and why.
 - `content/drafts/` is not read by the build. Nothing in it ships.
 - Portfolio iterations v1–v3 were removed from the working tree in August 2026.

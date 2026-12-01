@@ -58,5 +58,9 @@
     "sharp": "^0.34.5",
     "typescript": "^5",
     "vitest": "^4.1.2"
+  },
+  "allowScripts": {
+    "sharp@0.34.5": true,
+    "unrs-resolver@1.11.1": true
   }
 }

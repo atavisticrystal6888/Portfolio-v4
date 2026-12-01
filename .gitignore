@@ -1,6 +1,6 @@
-# portfolio-v4 lives in its own repo at github.com/atavisticrystal6888/Portfolio-v4
-# This parent workspace does not track its contents.
-portfolio-v4/
+# Local-only reference material (old nested portfolio-v4/ copy with private
+# resume sources). Kept on this machine, never published. Root cleanup 2026-11-13.
+archive/
 node_modules/
 .font-tmp/
 .next/
@@ -26,9 +26,10 @@ content/withdrawn/
 tmp/
 
 # working notes that name excluded or internal work; keep out of the public repo
-handoff-claude-final-pm-portfolio.md
-plan-portfolio-v7-roster.md
-Portfolio/
+# (root notes moved into docs/ subfolders on 2026-11-13; rules follow the files)
+# Every agent handoff and brief is private, so the whole folder is ignored.
+docs/handovers/
+docs/plans/plan-portfolio-v7-roster.md
 docs/superpowers/plans/2026-09-30-pm-portfolio-candidate.md
 
 # Repo cleanup 2026-10-03 (claim gates, decision 1). Kept locally, never published:
@@ -37,18 +38,19 @@ docs/superpowers/plans/2026-09-30-pm-portfolio-candidate.md
 docs/audits/
 docs/outreach/
 content/resume/
-research-pm-one-shot-products-2026-09.md
+docs/research/research-pm-one-shot-products-2026-09.md
 # speckit prompts that hand off to non-existent employer-named agents
 .agent/speckit.tests.agent.md
 .github/speckit.tests.agent.md
-# tracked working note that names withheld entries
-handover-portfolio-round2.md
 # Review follow-up 2026-10-07 (finding 2). Kept locally, never published:
 # review notes quote the withheld figure and banned strings; the root notes name
 # withdrawn work and say "do not commit"; .superpowers/ is local agent scratch.
 docs/reviews/
-handoff-claude-opus-portfolio-fix-batch.md
-handover-cohort-studio-build.md
-plan-github-readme.md
-research-profile-readmes-2026-08.md
+docs/plans/plan-github-readme.md
+docs/research/research-profile-readmes-2026-08.md
 .superpowers/
+
+# Private resume sources and certificates (2026-12-01). Local only, never published.
+Resume/
+# v8 plan copy: canonical file lives in the Portfolio-v8 repo; keep this copy local.
+docs/plan-portfolio-v8-new-build.md
