@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { AVAILABILITY, CONTACT_EMAIL_HREF, SLEEP_COMPANY_TENURE } from "@/lib/site";
+import { AVAILABILITY, CONTACT_EMAIL_HREF, EMPLOYER, JOB_SINCE, JOB_TITLE } from "@/lib/site";
 import { HeroCtaLink } from "./HeroCtaLink";
 import { heroCtaCopy } from "@/lib/experiments/hero";
 import styles from "./HeroSection.module.css";
@@ -41,7 +41,7 @@ export function HeroSection({ ctaVariant, tracked = false }: HeroSectionProps) {
             Where I also built it, I say so.
           </h1>
           <p className={styles.status}>
-            Product Intern, Growth &middot; The Sleep Company ({SLEEP_COMPANY_TENURE})
+            {JOB_TITLE} &middot; {EMPLOYER} ({JOB_SINCE})
           </p>
           <p className={styles.statement}>
             E-commerce and AI products: stakeholder input, user research,
@@ -56,7 +56,7 @@ export function HeroSection({ ctaVariant, tracked = false }: HeroSectionProps) {
             <Button href={CONTACT_EMAIL_HREF} variant="secondary" external>
               Email me
             </Button>
-            {/* Availability, worded exactly as on /contact. Sits in the CTA
+            {/* Contact line, worded exactly as on /contact. Sits in the CTA
                 row at desktop widths and wraps under the buttons on phones. */}
             <p className={styles.availability} data-testid="hero-availability">
               {AVAILABILITY}

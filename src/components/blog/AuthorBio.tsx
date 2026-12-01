@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import dhruvImage from "@/assets/Dhruv_Image.jpg";
-import { GITHUB_URL, LINKEDIN_URL, SITE_NAME, SLEEP_COMPANY_TENURE } from "@/lib/site";
+import { EMPLOYER, GITHUB_URL, JOB_SINCE, JOB_TITLE, LINKEDIN_URL, SITE_NAME } from "@/lib/site";
 import styles from "./AuthorBio.module.css";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
 export const BIO_TEXT =
-  `Dhruv Singhal has about a year of product experience across internships, most recently as a product intern on the growth team at The Sleep Company (${SLEEP_COMPANY_TENURE}). He builds small, tested products and writes about AI evaluation, retention analytics and product judgment.`;
+  `Dhruv Singhal is an ${JOB_TITLE} at ${EMPLOYER} (${JOB_SINCE}), with about a year of product experience. He builds small, tested products and writes about AI evaluation, retention analytics and product judgment.`;
 
 /**
  * Short, factual author note at the foot of every article. It claims no more
@@ -28,7 +28,7 @@ export function AuthorBio() {
         <div>
           <p className={styles.name}>{SITE_NAME}</p>
           <p className={styles.text}>
-            {/* Dated, past-safe wording: the internship ends 9 Oct 2026. */}
+            {/* The present role carries its start date, never a bare "currently". */}
             {BIO_TEXT}
           </p>
           <ul className={styles.links} aria-label="Author profiles">

@@ -1,5 +1,5 @@
 // Relative, not "@/", so this constants module needs no path alias to load.
-import { formatDateRange } from "./utils";
+import { formatDate, formatDateRange } from "./utils";
 
 const DEFAULT_SITE_URL = "https://dhruvsinghal.codes";
 
@@ -10,7 +10,7 @@ export const SITE_NAME = "Dhruv Singhal";
 export const SITE_TITLE = "Dhruv Singhal | Product Manager & Builder";
 /** Default meta description, WebSite and manifest description (claim gate F4; 120-160 chars). */
 export const SITE_DESCRIPTION =
-	"Portfolio of Dhruv Singhal, Product Manager & Builder: AI evaluation, product scope, D2C retention and ride-sharing design, each with its evidence and limits.";
+	"Dhruv Singhal, Assistant Product Manager at The Sleep Company: case studies in AI evaluation, scope, D2C retention and ride-sharing, with evidence and limits.";
 export const SITE_DOMAIN = SITE_URL.replace(/^https?:\/\//, "");
 export const SITE_HOST = new URL(SITE_URL).host;
 export const WWW_SITE_HOST = SITE_HOST.startsWith("www.")
@@ -18,27 +18,41 @@ export const WWW_SITE_HOST = SITE_HOST.startsWith("www.")
 	: `www.${SITE_HOST}`;
 export const PERSON_TITLE = "Product Manager & Builder";
 /**
- * The Sleep Company internship, dated (it ended 9 Oct 2026): "Jul to Oct
- * 2026". One constant so the hero, /now, /about, the author bio and the
- * schema description never drift apart.
+ * Current role (owner, Dec 2026): exact title, "Assistant", never
+ * "Associate". Used by the hero, /about, /now, the author bio, the contact
+ * FAQ and the Person schema (`jobTitle`, `worksFor`), so they never drift.
  */
-export const SLEEP_COMPANY_TENURE = formatDateRange("2026-07", "2026-10");
+export const JOB_TITLE = "Assistant Product Manager";
+export const EMPLOYER = "The Sleep Company";
+/** First month of the current role. */
+export const JOB_START = "2026-10";
+/** "since October 2026": dates the present role instead of a bare "Currently". */
+export const JOB_SINCE = `since ${formatDate(JOB_START, "month")}`;
 /**
- * Person description for schema.org. Dated and past-safe (owner decision,
- * 3 Oct 2026): the internship ends 9 Oct 2026, so no undated present-tense
- * role. For the same reason the Person carries no schema `jobTitle` and no
- * `worksFor`. About one year of experience, never more.
+ * The role in one general line. Company work is confidential: no internal
+ * tool, system, metric or project names.
+ */
+export const JOB_SUMMARY =
+	"rolls out the tech and product stack for Sensory Studio, the company's premium bed and bath brand: stores, website and warehouse";
+/**
+ * The earlier Sleep Company internship, dated: "Jul to Oct 2026". The only
+ * place "intern" applies to The Sleep Company.
+ */
+export const SLEEP_COMPANY_INTERN_TENURE = formatDateRange("2026-07", "2026-10");
+/**
+ * Person description for schema.org. The present role is dated ("since
+ * October 2026"). About one year of experience, never more.
  */
 export const PERSON_DESCRIPTION =
-	`About one year of product experience across internships, most recently product intern (growth) at The Sleep Company, ${SLEEP_COMPANY_TENURE}. Writes about AI evaluation, retention and product scope.`;
+	`${JOB_TITLE} at ${EMPLOYER} ${JOB_SINCE}, rolling out the tech and product stack for Sensory Studio, its premium bed and bath brand. About one year of product experience. Writes about AI evaluation, retention and product scope.`;
 /** The page that describes the person: the target of every author link. */
 export const ABOUT_PATH = "/about";
 /**
- * What he is looking for, in one line. Shown on /contact (page header meta)
+ * Why to get in touch, in one line. Shown on /contact (page header meta)
  * and beside the hero CTAs on home; one constant so the two never drift.
- * No location or remote claim.
+ * He is employed: no job-seeking line ("looking for", "open to" roles).
  */
-export const AVAILABILITY = "Looking for full-time PM / APM roles";
+export const AVAILABILITY = "Happy to talk about product work and these builds";
 export const CONTACT_EMAIL = "dhruvsinghal6888@gmail.com";
 export const CONTACT_EMAIL_HREF = `mailto:${CONTACT_EMAIL}`;
 /** E.164: what gets copied to the clipboard and published in schema.org. */

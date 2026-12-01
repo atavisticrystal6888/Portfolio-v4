@@ -15,13 +15,13 @@ import dhruvImage from "@/assets/Dhruv_Image.jpg";
 import styles from "./about.module.css";
 import section from "@/styles/section.module.css";
 import ledger from "@/components/about/ledger.module.css";
-import { SLEEP_COMPANY_TENURE } from "@/lib/site";
+import { EMPLOYER, JOB_SINCE, JOB_SUMMARY, JOB_TITLE, SLEEP_COMPANY_INTERN_TENURE } from "@/lib/site";
 import { formatDate, formatDateRange } from "@/lib/utils";
 
 export const metadata = generatePageMetadata({
   title: "About",
   description:
-    `About Dhruv Singhal: about a year of product management internships, most recently in growth at The Sleep Company (${SLEEP_COMPANY_TENURE}), aiming for APM/PM roles.`,
+    "About Dhruv Singhal: Assistant Product Manager at The Sleep Company since October 2026, after internships there and at Wipro TOPS. About a year in product.",
   path: "/about",
 });
 
@@ -95,9 +95,10 @@ export default async function AboutPage() {
                 job was finding edge cases early enough that they became sprint
                 tickets instead of incidents. It is also where I killed 37
                 low-signal dashboard charts and kept the 3 that actually drove a
-                decision (self-reported). Most recently I was a product intern
-                on the growth team at The Sleep Company ({SLEEP_COMPANY_TENURE}), on
-                pre-launch work; the internal detail stays internal.
+                decision (self-reported). After that I was a product intern on
+                the growth team at {EMPLOYER} ({SLEEP_COMPANY_INTERN_TENURE}), on
+                pre-launch work. I have been an {JOB_TITLE} there {JOB_SINCE}:
+                the role {JOB_SUMMARY}. The internal detail stays internal.
               </p>
               <p className={styles.bio}>
                 Outside of work there is{" "}

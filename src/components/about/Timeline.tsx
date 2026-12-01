@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/Badge";
-import { formatDateRange } from "@/lib/utils";
+import { EMPLOYER, JOB_START, JOB_TITLE, SLEEP_COMPANY_INTERN_TENURE } from "@/lib/site";
+import { formatDate, formatDateRange } from "@/lib/utils";
 import styles from "./Timeline.module.css";
 
 interface TimelineItem {
@@ -13,11 +14,20 @@ interface TimelineItem {
 
 const EXPERIENCE: TimelineItem[] = [
   {
-    company: "The Sleep Company",
+    company: EMPLOYER,
+    role: JOB_TITLE,
+    type: "Full-time",
+    // Dated by its start month ("Since October 2026"), never "Present".
+    period: `Since ${formatDate(JOB_START, "month")}`,
+    description: "Rolls out the tech and product stack for Sensory Studio, the company's premium bed and bath brand: stores, website and warehouse. Internal systems and plans stay internal.",
+    current: true,
+  },
+  {
+    company: EMPLOYER,
     role: "Product Intern, Growth",
     type: "Internship",
-    // Dated, not "Present": the internship ends 9 Oct 2026.
-    period: formatDateRange("2026-07", "2026-10"),
+    // History: "intern" applies only to this dated period.
+    period: SLEEP_COMPANY_INTERN_TENURE,
     description: "Growth intern on pre-launch product work for a D2C sleep brand. Internal systems and plans stay internal.",
   },
   {
@@ -47,7 +57,7 @@ export function Timeline() {
   return (
     <div className={styles.timeline}>
       {EXPERIENCE.map((item) => (
-        <article key={item.company} className={styles.item}>
+        <article key={`${item.company}-${item.role}`} className={styles.item}>
           <div className={styles.dot} aria-hidden="true">
             {item.current && <span className={styles.pulse} />}
           </div>

@@ -20,7 +20,7 @@ import section from "@/styles/section.module.css";
 export const metadata = generatePageMetadata({
   title: "Contact",
   description:
-    "Contact Dhruv Singhal about Product Manager, APM and AI PM roles: email, phone, LinkedIn and GitHub, plus answers on remote work and relocation.",
+    "Contact Dhruv Singhal, Assistant Product Manager at The Sleep Company, about product work or his case studies: email, phone, LinkedIn, GitHub and an FAQ.",
   path: "/contact",
 });
 
@@ -66,15 +66,15 @@ export default function ContactPage() {
       <JsonLd id="contact-page-jsonld" data={contactPageJsonLd} />
       <JsonLd id="contact-faq-jsonld" data={faqJsonLd} />
 
-      {/* The meta line says what he is actually looking for; the FAQ below
-          says the same thing at length. */}
+      {/* The meta line says why to write; the FAQ below answers the common
+          questions. He is employed: no job-seeking copy. */}
       <PageHeader
         breadcrumbs={[
           { name: "Home", href: "/" },
           { name: "Contact", href: "/contact" },
         ]}
         title="Where to find me"
-        subtitle="Hiring for a Product, APM, or AI product role is the fastest reason to write. A question about one of these builds, or a correction, works too."
+        subtitle="A question about one of these builds, a correction, or a conversation about product work: all good reasons to write."
         meta={AVAILABILITY}
       />
 

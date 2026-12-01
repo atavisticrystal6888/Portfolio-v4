@@ -42,10 +42,11 @@ test.describe("Utility pages", () => {
     ] as const) {
       await expect(main.getByRole("link", { name, exact: true }), name).toHaveAttribute("href", href);
     }
-    // Dated role, never an undated present tense (the internship ends 9 Oct 2026).
+    // Current role, dated by its start month, never an undated present tense.
     await expect(main).toContainText(
-      "The Sleep Company (Jul to Oct 2026): most recently a product intern on the growth team"
+      "The Sleep Company (since October 2026): Assistant Product Manager."
     );
+    await expect(main).not.toContainText(/product intern|looking for/i);
     await expect(main).not.toContainText("Product Manager Intern");
     await expect(main).not.toContainText(/Current Roles|Currently:|– Present/);
   });

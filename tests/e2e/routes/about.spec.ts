@@ -16,9 +16,12 @@ test.describe("About (/about)", () => {
 
     const text = await page.locator("main").innerText();
     expect(text).not.toMatch(/\bmyself\b/i);
-    // Title backed by the evidence ledger; no unbacked "Product Manager Intern".
+    // Current role first, dated by its start month; the internship stays as
+    // dated history. No unbacked "Product Manager Intern", never "Associate".
+    await expect(page.getByRole("region", { name: "Experience" })).toContainText("Assistant Product Manager");
+    await expect(page.getByRole("region", { name: "Experience" })).toContainText("Since October 2026");
+    await expect(page.getByRole("region", { name: "Experience" })).not.toContainText("Associate Product Manager");
     await expect(page.getByRole("region", { name: "Experience" })).toContainText("Product Intern, Growth");
-    // Dated tenure, never "Present" (the internship ends 9 Oct 2026).
     await expect(page.getByRole("region", { name: "Experience" })).toContainText("Jul to Oct 2026");
     await expect(page.getByRole("region", { name: "Experience" })).not.toContainText("Present");
     // Year ranges follow the site rule ("2022 to 2026"), never a dash.

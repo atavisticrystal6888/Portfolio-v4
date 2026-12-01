@@ -5,7 +5,9 @@ import {
   absoluteUrl,
   CONTACT_EMAIL,
   CONTACT_PHONE,
+  EMPLOYER,
   GITHUB_URL,
+  JOB_TITLE,
   LINKEDIN_URL,
   PERSON_DESCRIPTION,
   SITE_DESCRIPTION,
@@ -154,15 +156,24 @@ export function generatePageMetadata({
 }
 
 /**
- * The person as an article/page author: name, profile page and the profiles
- * that confirm the identity. No `jobTitle` and no `worksFor`: both would be
- * undated present-tense claims (owner decision, 3 Oct 2026).
+ * The current employer as a schema.org Organization. Name only: company
+ * work is confidential, so no internal detail goes into the schema.
+ */
+const WORKS_FOR = { "@type": "Organization" as const, name: EMPLOYER };
+
+/**
+ * The person as an article/page author: name, current role, profile page and
+ * the profiles that confirm the identity. `jobTitle` and `worksFor` state the
+ * current role (owner, Dec 2026; replaces the 3 Oct 2026 decision to omit
+ * them while the role was an internship).
  */
 export function generateAuthorPerson() {
   return {
     "@type": "Person" as const,
     "@id": PERSON_ID,
     name: SITE_NAME,
+    jobTitle: JOB_TITLE,
+    worksFor: WORKS_FOR,
     url: absoluteUrl(ABOUT_PATH),
     image: PERSON_IMAGE_URL,
     sameAs: [LINKEDIN_URL, GITHUB_URL],
@@ -179,6 +190,8 @@ export function generatePersonJsonLd() {
     mainEntityOfPage: absoluteUrl(ABOUT_PATH),
     image: PERSON_IMAGE_URL,
     description: PERSON_DESCRIPTION,
+    jobTitle: JOB_TITLE,
+    worksFor: WORKS_FOR,
     email: CONTACT_EMAIL,
     telephone: CONTACT_PHONE,
     alumniOf: {

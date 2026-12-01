@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, EMPLOYER, JOB_SUMMARY, JOB_TITLE } from "@/lib/site";
 
 export interface FAQItem {
   question: string;
@@ -12,8 +12,8 @@ export interface FAQItem {
  * importing a value from a client module gets a client reference, not data.
  */
 export const FAQ_ITEMS: FAQItem[] = [
-  { question: "What roles are you looking for?", answer: "Product Manager, Associate Product Manager (APM), or e-commerce and AI product roles where I can blend domain context, analytics, and execution." },
-  { question: "Are you open to remote or relocation?", answer: "Yes to both. I'm based in India and open to remote roles or relocation for the right opportunity." },
+  { question: "What do you work on now?", answer: `I am an ${JOB_TITLE} at ${EMPLOYER}. The role ${JOB_SUMMARY}. The internal detail stays internal.` },
+  { question: "Can I ask about one of your case studies?", answer: "Yes. Questions about how a build was scoped, tested or measured are welcome, and so are corrections to anything on this site." },
   { question: "What's the best way to reach you?", answer: `Email at ${CONTACT_EMAIL} or connect on LinkedIn. I usually reply within a day or two.` },
-  { question: "Do you take freelance or consulting work?", answer: "Selectively, but I am primarily focused on full-time Product, APM, and AI product roles right now." },
+  { question: "Where are you based?", answer: "In India. Email and LinkedIn are the fastest ways to reach me from anywhere." },
 ];

@@ -229,7 +229,7 @@ export default function AIPMPage() {
       <section className={section.section} aria-label="Contact prompt">
         <div className={section.inner}>
           <p className={styles.note}>
-            Looking for an AI PM who can spec, eval, and ship?{" "}
+            Questions about how one of these demos was specced or evaluated?{" "}
             <Link href="/contact">Get in touch</Link>.
           </p>
         </div>

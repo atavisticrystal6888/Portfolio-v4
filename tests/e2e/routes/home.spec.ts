@@ -104,9 +104,10 @@ test.describe("Home (/)", () => {
     await expect(carousel).not.toContainText(/screenshot not published/i);
   });
 
-  test("hero states the most recent role with its dates, not an undated 'Currently'", async ({ page }) => {
+  test("hero states the current role with its start date, not an undated 'Currently'", async ({ page }) => {
     const hero = page.getByRole("region", { name: "Introduction" });
-    await expect(hero).toContainText("Product Intern, Growth · The Sleep Company (Jul to Oct 2026)");
+    await expect(hero).toContainText("Assistant Product Manager · The Sleep Company (since October 2026)");
+    await expect(hero).not.toContainText(/intern|Associate/i);
     await expect(hero).not.toContainText(/Currently/i);
   });
 
@@ -116,8 +117,8 @@ test.describe("Home (/)", () => {
     );
   });
 
-  test("hero carries the availability line, worded exactly as on /contact", async ({ page }) => {
-    const line = "Looking for full-time PM / APM roles";
+  test("hero carries the contact line, worded exactly as on /contact", async ({ page }) => {
+    const line = "Happy to talk about product work and these builds";
     const hero = page.getByRole("region", { name: "Introduction" });
     await expect(hero.getByTestId("hero-availability")).toHaveText(line);
     await page.goto("/contact", { waitUntil: "networkidle" });

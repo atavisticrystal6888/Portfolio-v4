@@ -169,9 +169,9 @@ test.describe("Articles", () => {
       await expect(bio.getByRole("heading", { name: "About the author" })).toBeVisible();
       await expect(bio).toContainText("Dhruv Singhal");
       await expect(bio).toContainText(
-        "Dhruv Singhal has about a year of product experience across internships, most recently as a product intern on the growth team at The Sleep Company (Jul to Oct 2026). He builds small, tested products and writes about AI evaluation, retention analytics and product judgment."
+        "Dhruv Singhal is an Assistant Product Manager at The Sleep Company (since October 2026), with about a year of product experience. He builds small, tested products and writes about AI evaluation, retention analytics and product judgment."
       );
-      expect(await bio.textContent(), "no undated present-tense employment").not.toMatch(/\bis a product intern\b/);
+      expect(await bio.textContent(), "no stale intern role").not.toMatch(/\bintern\b/i);
       await expect(bio.getByRole("link", { name: "About Dhruv" })).toHaveAttribute("href", "/about");
       await expect(bio.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", LINKEDIN_URL);
       await expect(bio.getByRole("link", { name: "GitHub" })).toHaveAttribute("href", GITHUB_URL);

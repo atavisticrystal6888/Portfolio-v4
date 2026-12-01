@@ -638,7 +638,7 @@ test.describe("Owner decisions (3 Oct 2026): no retired claims in public output"
     expect(offenders, `"92%" found in: ${offenders.join(", ")}`).toEqual([]);
   });
 
-  test("no JSON-LD Person on any public page carries a jobTitle (undated present-tense role)", async ({ request }, testInfo) => {
+  test("every JSON-LD Person jobTitle is the current role, never an intern or 'Associate' title", async ({ request }, testInfo) => {
     httpOnly(testInfo);
     const offenders: string[] = [];
     const visit = (node: unknown, where: string) => {
@@ -647,7 +647,9 @@ test.describe("Owner decisions (3 Oct 2026): no retired claims in public output"
       const obj = node as Record<string, unknown>;
       const type = obj["@type"];
       const isPerson = type === "Person" || (Array.isArray(type) && type.includes("Person"));
-      if (isPerson && "jobTitle" in obj) offenders.push(`${where}: ${String(obj.name)} jobTitle=${String(obj.jobTitle)}`);
+      if (isPerson && "jobTitle" in obj && obj.jobTitle !== "Assistant Product Manager") {
+        offenders.push(`${where}: ${String(obj.name)} jobTitle=${String(obj.jobTitle)}`);
+      }
       Object.values(obj).forEach((v) => visit(v, where));
     };
     for (const route of PUBLIC_ROUTES) {

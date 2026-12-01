@@ -106,7 +106,7 @@ describe("generateArticleJsonLd", () => {
     expect(ld.author["@type"]).toBe("Person");
   });
 
-  it("author is a full Person: absolute /about url, sameAs profiles, no present-tense role", () => {
+  it("author is a full Person: absolute /about url, sameAs profiles, current role", () => {
     const ld = generateArticleJsonLd({
       title: "T",
       description: "D",
@@ -115,14 +115,13 @@ describe("generateArticleJsonLd", () => {
     });
     expect(ld.author.name).toBe("Dhruv Singhal");
     expect(ld.author.url).toBe("https://dhruvsinghal.codes/about");
-    // Owner decision (3 Oct 2026): a schema jobTitle is an undated present-tense claim.
-    expect(ld.author).not.toHaveProperty("jobTitle");
+    // Owner, Dec 2026: the current role is stated (exact title, never "Associate").
+    expect(ld.author.jobTitle).toBe("Assistant Product Manager");
     expect(ld.author.sameAs).toEqual([
       "https://linkedin.com/in/dhruvsinghal6888",
       "https://github.com/atavisticrystal6888",
     ]);
-    // Employer naming is an open owner question: never emitted.
-    expect(ld.author).not.toHaveProperty("worksFor");
+    expect(ld.author.worksFor).toEqual({ "@type": "Organization", name: "The Sleep Company" });
   });
 
   it("uses an explicit dateModified when it is on or after datePublished", () => {
@@ -177,18 +176,21 @@ describe("generatePersonJsonLd (identity and claims)", () => {
     expect(ld.description).not.toMatch(/\b(three|four|five|several|many)\s+years?\b/i);
   });
 
-  it("dates the internship and makes no present-tense role claim", () => {
+  it("states the current role, dated, with jobTitle and worksFor", () => {
     const ld = generatePersonJsonLd();
     expect(ld.description).toBe(
-      "About one year of product experience across internships, most recently product intern (growth) at The Sleep Company, Jul to Oct 2026. Writes about AI evaluation, retention and product scope."
+      "Assistant Product Manager at The Sleep Company since October 2026, rolling out the tech and product stack for Sensory Studio, its premium bed and bath brand. About one year of product experience. Writes about AI evaluation, retention and product scope."
     );
-    expect(ld.description).not.toMatch(/\b(currently|working on|works at|is a product intern)\b/i);
-    expect(ld).not.toHaveProperty("jobTitle");
-    expect(ld).not.toHaveProperty("worksFor");
+    expect(ld.description).not.toMatch(/\b(currently|intern|Associate)\b/i);
+    expect(ld.jobTitle).toBe("Assistant Product Manager");
+    expect(ld.worksFor).toEqual({ "@type": "Organization", name: "The Sleep Company" });
   });
 
-  it("the site description makes no current-employment claim", () => {
-    expect(SITE_DESCRIPTION).not.toMatch(/Sleep Company|currently|intern/i);
+  it("the site description names the current role, not an internship", () => {
+    expect(SITE_DESCRIPTION).toMatch(/Assistant Product Manager at The Sleep Company/);
+    expect(SITE_DESCRIPTION).not.toMatch(/currently|intern|Associate/i);
+    expect(SITE_DESCRIPTION.length).toBeGreaterThanOrEqual(120);
+    expect(SITE_DESCRIPTION.length).toBeLessThanOrEqual(160);
   });
 
   it("uses a raster image and shares its @id with the article author", () => {
@@ -201,7 +203,7 @@ describe("generatePersonJsonLd (identity and claims)", () => {
     });
     expect(person.image).toMatch(/\.(jpe?g|png|webp)$/i);
     expect(person["@id"]).toBe(article.author["@id"]);
-    expect(person).not.toHaveProperty("jobTitle");
+    expect(person.jobTitle).toBe(article.author.jobTitle);
   });
 });
 

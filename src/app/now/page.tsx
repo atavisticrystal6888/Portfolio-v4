@@ -5,16 +5,16 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { WhereNext } from "@/components/ui/WhereNext";
 import styles from "@/styles/content-page.module.css";
 import section from "@/styles/section.module.css";
-import { SLEEP_COMPANY_TENURE } from "@/lib/site";
+import { EMPLOYER, JOB_SINCE, JOB_SUMMARY, JOB_TITLE } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
 
 /** The day this snapshot was last checked. */
-const UPDATED = "2026-10-02";
+const UPDATED = "2026-12-02";
 
 export const metadata = generatePageMetadata({
   title: "Now",
   description:
-    "What Dhruv Singhal is focused on right now: side projects in progress, his most recent product internship, what he is learning and the books on his desk.",
+    "What Dhruv Singhal is focused on now: his Assistant Product Manager role at The Sleep Company, side projects in progress, and what he is learning and reading.",
   path: "/now",
 });
 
@@ -27,7 +27,7 @@ export default function NowPage() {
           { name: "Now", href: "/now" },
         ]}
         title="What I'm doing now"
-        subtitle="A dated snapshot of what I am building, reading, and looking for next."
+        subtitle="A dated snapshot of my work, what I am building, and what I am reading."
         meta={
           <>
             Last updated <time dateTime={UPDATED}>{formatDate(UPDATED, "long")}</time>
@@ -39,13 +39,12 @@ export default function NowPage() {
         <div className={section.inner}>
           <header className={section.header}>
             <SectionLabel index="01">Work</SectionLabel>
-            <h2 className={section.title}>Most recent role</h2>
+            <h2 className={section.title}>Current role</h2>
           </header>
           <ul className={styles.list}>
             <li>
-              <strong>The Sleep Company</strong> ({SLEEP_COMPANY_TENURE}): most recently a
-              product intern on the growth team, on pre-launch work. The
-              internal detail stays internal.
+              <strong>{EMPLOYER}</strong> ({JOB_SINCE}): {JOB_TITLE}. The
+              role {JOB_SUMMARY}. The internal detail stays internal.
             </li>
           </ul>
         </div>
@@ -133,15 +132,14 @@ export default function NowPage() {
       <section className={section.section}>
         <div className={section.inner}>
           <header className={section.header}>
-            <SectionLabel index="05">Looking for</SectionLabel>
-            <h2 className={section.title}>Next step</h2>
+            <SectionLabel index="05">Contact</SectionLabel>
+            <h2 className={section.title}>Say hello</h2>
           </header>
           <p className={styles.prose}>
             {/* Explicit space: JSX drops a leading one when the text node
                 wraps onto the next line. */}
-            Full-time <strong>Product Manager / APM</strong>{" "}
-            roles. Bias toward AI-native products, D2C e-commerce, and
-            teams where product, data, and engineering aren&apos;t separate jobs.{" "}
+            Happy to talk about product work, one of these builds, or a
+            correction to anything on this site.{" "}
             <Link href="/contact">Get in touch</Link>.
           </p>
 
